@@ -65,6 +65,16 @@ Hostinger's Business plan documentation says Composer 2 is available over SSH on
 8. If scheduled features are enabled, configure Hostinger cron to run `php /absolute/path/to/gramsetu_app/artisan schedule:run` every minute.
 9. If public storage uploads are used, create the storage symlink from `public_html/gramsetu/storage` to the private app's `storage/app/public` directory, using the actual absolute paths.
 
+## First Super Admin
+
+After the database migrations are complete, run the interactive command from the private Laravel project directory:
+
+```bash
+php artisan gramsetu:make-super-admin
+```
+
+Enter the administrator's name, contact phone, email, and a new password when prompted. The password is entered invisibly and must be confirmed. The command creates/updates the role-1 Super Admin used by the existing Admin Panel login flow; it does not create a hardcoded demo account.
+
 ## Customer app API
 
 The Flutter app defaults to `https://gramsetu.luckydubey.in`. Override at build time with `--dart-define=API_BASE_URL=https://your-api-host`.
