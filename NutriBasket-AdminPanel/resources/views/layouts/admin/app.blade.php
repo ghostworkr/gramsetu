@@ -13,8 +13,8 @@ $countryCode= strtolower($country?$country->value:'auto');
 <title>GramSetu | @yield('title')</title>
 <!-- Favicon -->
 @php($logo=\App\Models\BusinessSetting::where(['key'=>'icon'])->first())
-<link rel="shortcut icon" href="">
-<link rel="icon" type="image/x-icon" href="{{\App\CentralLogics\Helpers::get_full_url('business', $logo?->value?? '', $logo?->storage[0]?->value ?? 'public','favicon')}}">
+<link rel="shortcut icon" href="{{ asset('public/assets/admin/svg/logos/logo-short.svg') }}">
+<link rel="icon" type="image/svg+xml" href="{{ asset('public/assets/admin/svg/logos/logo-short.svg') }}">
 <!-- Font -->
 <link href="{{asset('public/assets/admin/css/fonts.css')}}" rel="stylesheet">
 <!-- CSS Implementing Plugins -->
