@@ -63,9 +63,6 @@ class CreateGramSetuSuperAdmin extends Command
             $admin->role_id = 1;
             $admin->zone_id = null;
             $admin->is_logged_in = true;
-            if (!$admin->phone) {
-                $admin->phone = 'GS-' . Str::upper(Str::random(10));
-            }
             $admin->save();
         });
 
