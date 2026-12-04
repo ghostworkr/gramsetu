@@ -44,6 +44,9 @@ class Item extends Model
         'rating_count'=>'integer',
         'unit_id'=>'integer',
         'is_halal'=>'integer',
+        'offer_enabled'=>'boolean',
+        'offer_starts_at'=>'datetime',
+        'offer_ends_at'=>'datetime',
     ];
 
     protected $appends = ['unit_type','image_full_url','images_full_url'];
