@@ -139,6 +139,8 @@ class Store extends Model
         'announcement',
         'announcement_message',
         'comment',
+        'village', 'block', 'district', 'state', 'pincode', 'landmark', 'address_line',
+        'google_place_id', 'google_maps_url', 'business_description', 'public_contact_enabled',
     ];
 
     /**
@@ -181,6 +183,7 @@ class Store extends Model
         'reviews_comments_count'=>'integer',
         'package_id'=>'integer',
         'distance' => 'float',
+        'public_contact_enabled' => 'boolean',
     ];
 
     /**
