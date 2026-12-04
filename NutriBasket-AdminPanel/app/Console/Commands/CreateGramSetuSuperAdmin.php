@@ -32,6 +32,11 @@ class CreateGramSetuSuperAdmin extends Command
 
         $firstName = trim((string) $this->ask('First name', 'GramSetu'));
         $lastName = trim((string) $this->ask('Last name', 'Administrator'));
+        $phone = preg_replace('/[^0-9+]/', '', (string) $this->ask('Admin phone number (10-20 digits)'));
+        if (strlen(preg_replace('/\\D/', '', $phone)) < 10 || strlen(preg_replace('/\\D/', '', $phone)) > 20) {
+            $this->error('Enter a valid phone number containing 10 to 20 digits.');
+            return self::FAILURE;
+        }
         $password = (string) $this->secret('Set a new Super Admin password (input hidden)');
         $confirmation = (string) $this->secret('Confirm password');
 
@@ -45,7 +50,7 @@ class CreateGramSetuSuperAdmin extends Command
             return self::SUCCESS;
         }
 
-        DB::transaction(function () use ($email, $firstName, $lastName, $password) {
+        DB::transaction(function () use ($email, $firstName, $lastName, $phone, $password) {
             $role = AdminRole::query()->find(1);
             if (!$role) {
                 $role = new AdminRole();
@@ -59,6 +64,7 @@ class CreateGramSetuSuperAdmin extends Command
             $admin = Admin::query()->firstOrNew(['email' => $email]);
             $admin->f_name = $firstName !== '' ? $firstName : 'GramSetu';
             $admin->l_name = $lastName !== '' ? $lastName : 'Administrator';
+            $admin->phone = $phone;
             $admin->password = Hash::make($password);
             $admin->role_id = 1;
             $admin->zone_id = null;
