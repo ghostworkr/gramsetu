@@ -71,7 +71,9 @@ $countryCode= strtolower($country?$country->value:'auto');
 @php($module_type = 'settings')
 @endif
 
-@if($module_type == 'rental')
+@if(auth('admin')->check() && (int) auth('admin')->user()->role_id === 1)
+@include('layouts.admin.partials._sidebar_gramsetu_superadmin')
+@elseif($module_type == 'rental')
 @include("rental::admin.partials._sidebar_{$module_type}")
 @else
 @include("layouts.admin.partials._sidebar_{$module_type}")
