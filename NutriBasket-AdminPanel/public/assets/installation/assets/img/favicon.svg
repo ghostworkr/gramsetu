@@ -1,17 +1,1 @@
-<svg width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g clip-path="url(#clip0_1_144)">
-<path fill-rule="evenodd" clip-rule="evenodd" d="M39.6027 52H12.4011C5.55156 52 0 46.4484 0 39.6026V12.4011C0 5.55156 5.55156 0 12.4011 0H39.6027C46.4522 0 52.0038 5.55156 52.0038 12.4011V39.6026C52 46.4484 46.4484 52 39.6027 52Z" fill="url(#paint0_radial_1_144)"/>
-<path fill-rule="evenodd" clip-rule="evenodd" d="M30.422 22.0434L36.7569 35.3452C31.0767 38.051 24.2801 35.6404 21.5781 29.9602L15.2432 16.6584C20.9234 13.9526 27.72 16.3632 30.422 22.0434Z" fill="#F37821"/>
-<path fill-rule="evenodd" clip-rule="evenodd" d="M37.8316 34.8304L43.8675 31.9581L34.9858 28.855L37.8316 34.8304Z" fill="white"/>
-<path fill-rule="evenodd" clip-rule="evenodd" d="M14.1684 17.1694L8.13245 20.0455L17.0445 23.2054L14.1684 17.1694Z" fill="white"/>
-</g>
-<defs>
-<radialGradient id="paint0_radial_1_144" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(16.7292 37.0359) scale(77.3749 77.3749)">
-<stop stop-color="#3C4743"/>
-<stop offset="1" stop-color="#010101"/>
-</radialGradient>
-<clipPath id="clip0_1_144">
-<rect width="52" height="52" fill="white"/>
-</clipPath>
-</defs>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect x="16" y="16" width="480" height="480" rx="112" fill="#0E5B46"/><rect x="40" y="40" width="432" height="432" rx="92" fill="none" stroke="#3D9276" stroke-width="5"/><circle cx="378" cy="124" r="28" fill="#F4B544"/><path d="M82 247 177 164l95 83v100H102V247Z" fill="#F7F4E9"/><path d="m240 247 95-83 95 83v100H260V247Z" fill="#F7F4E9"/><path d="M163 278h30v69h-30zm157 0h30v69h-30z" fill="#0E5B46"/><rect x="78" y="347" width="356" height="38" rx="18" fill="#F4B544"/><path d="M126 368c12-35 38-54 130-54s118 19 130 54" fill="none" stroke="#F7F4E9" stroke-width="17" stroke-linecap="round"/></svg>
