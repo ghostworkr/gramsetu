@@ -35,7 +35,7 @@
             <div class="auth-left-cont">
                 @php($store_logo = \App\Models\BusinessSetting::where(['key' => 'logo'])->first())
                 <img class="onerror-image"  data-onerror-image="{{asset('/public/assets/admin/svg/logos/logo-short.svg')}}"
-                src="{{\App\CentralLogics\Helpers::get_full_url('business', $store_logo?->value?? '', $store_logo?->storage[0]?->value ?? 'public','favicon')}}"  alt="public/img">
+                src="{{ asset('public/assets/admin/svg/logos/logo.svg') }}"  alt="public/img">
                 <h2 class="title">{{translate('Welcome to')}} <span class="d-block">GramSetu</span> <strong class="text--039D55">{{translate('Local commerce, closer to home')}}</strong></h2>
             </div>
         </div>
