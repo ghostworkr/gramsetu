@@ -4,16 +4,19 @@ import 'package:sixam_mart/features/language/domain/models/language_model.dart';
 import 'package:sixam_mart/util/images.dart';
 
 class AppConstants {
-  static const String appName = 'NutriBasket';
+  static const String appName = 'GramSetu';
   static const double appVersion = 3.1;
 
   static const String fontFamily = 'Inter';
   static const bool payInWevView = false;
   static const int balanceInputLen = 10;
-  static const String webHostedUrl = 'https://6ammart-web.6amtech.com';
+  static const String webHostedUrl = 'https://gramsetu.luckydubey.in';
   static const bool useReactWebsite = false;
 
-  static const String baseUrl = 'https://backend.nutribasket.in';
+  static const String baseUrl = String.fromEnvironment(
+    'API_BASE_URL',
+    defaultValue: 'https://gramsetu.luckydubey.in',
+  );
   static const String categoryUri = '/api/v1/categories';
   static const String bannerUri = '/api/v1/banners';
   static const String storeItemUri = '/api/v1/items/latest';

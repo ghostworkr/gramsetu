@@ -1,6 +1,16 @@
 node_modules/
-/storage/*.key
 vendor/
+.env
+.env.*
+!.env.example
+/storage/*.key
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+auth.json
 .phpunit.result.cache
 docker-compose.override.yml
 Homestead.json
@@ -9,7 +19,6 @@ npm-debug.log
 yarn-error.log
 error_log
 /storage/tmp
-.DS_Store
 .DS_Store
 # Ignore the English messages translation file
 resources/lang/en/messages.php
