@@ -28,6 +28,7 @@ class SubscriptionPackage extends Model
         'is_trial'=>'integer',
         'max_order'=>'string',
         'max_product'=>'string',
+        'marketing_entitlements'=>'array',
     ];
 
     /**
