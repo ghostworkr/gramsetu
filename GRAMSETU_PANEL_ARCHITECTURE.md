@@ -133,3 +133,106 @@ A store account must never be treated as a Super Admin account. Store access is 
 - Super Admin navigation: `resources/views/layouts/admin/partials/_sidebar_gramsetu_superadmin.blade.php`.
 
 The existing Laravel Vendor area is the starting point for the Store Panel; do not create a second unrelated admin login for store owners. The existing Admin area remains the platform operations surface. Before enabling any module in production, verify its controller, route middleware, store scoping, migrations, UI, and end-to-end acceptance checks against this specification.
+
+
+## 7. Exact Store Marketing Packages
+
+Package names and inclusions must be presented as follows. Super Admin controls package pricing, billing duration, availability, campaign limits and placement rules; store owners can view, purchase and renew packages.
+
+### Package 1 — Starter
+- Store and product listing.
+- Standard search visibility.
+- Order and sales reports.
+
+### Package 2 — Growth
+- Everything included in Starter.
+- Priority placement in the relevant category.
+- Banner and offer promotion.
+- One monthly social media post.
+
+### Package 3 — Premium
+- Everything included in Growth.
+- Featured spot on the Customer App home screen.
+- Push notification campaigns.
+- One monthly performance report.
+
+### Package and ranking behavior
+- Paid visibility must be implemented as a ranking/placement entitlement, not by changing a product's actual price, stock or relevance data.
+- Priority category placement applies only in the matching category and active service area.
+- Premium home-screen feature and push campaigns run only during the active package/campaign period and within Super Admin configured limits.
+- Clearly label paid/sponsored placements in the Customer App so customers can distinguish promotion from organic results.
+- Expired, paused or unpaid packages lose paid placement automatically; the store's normal listing remains subject to approval, stock, relevance and serviceability.
+- Do not promise a guaranteed rank or top position for every search. Placement depends on the package entitlement, active campaign, category, service area and available slots.
+- Record package purchase, renewal, expiry, campaign impressions/clicks and social post/report fulfillment for audit and reporting.
+
+## 8. Detailed product listing and offer entry
+
+The Store Panel's Add/Edit Product flow must collect complete, useful product information rather than only a name and price.
+
+### Product information fields
+- Product name and short title.
+- Full description, key features/highlights and usage/storage information where relevant.
+- Multiple clear product images; allow the store to choose a primary/cover image, reorder images and replace/remove them.
+- Category and subcategory, brand/manufacturer where applicable, SKU/barcode.
+- Unit/measurement, pack size, variants and variant-specific price/stock where applicable.
+- MRP, selling price, tax, stock quantity and low-stock threshold.
+- Availability, service area, preparation/dispatch lead time and pre-order eligibility.
+- Product status: Draft, Pending Approval, Approved, Rejected, Active, Inactive or Archived.
+- Offer controls: enable/disable offer, offer price or discount, offer start/end date and time, optional coupon/offer label, and a preview of the final customer-facing price.
+- Validate that selling/offer price and discount are sensible; calculate displayed discount from MRP and active offer price on the server. Expired/future offers must not be displayed as currently active.
+- Preserve price, product title and product image snapshots on completed orders/invoices.
+
+### Customer App product detail layout
+On the product detail page, show the store/seller information directly below the product description (and product highlights/specifications). This section must identify the actual store fulfilling that listing, not a generic platform address.
+
+Display:
+- Store name and logo.
+- Store rating/review summary when available.
+- Complete store address: house/shop address, village/locality, block/tehsil, district, state and PIN code.
+- A **View on Google Maps / Get Directions** link built from the saved verified map coordinates or Google Maps place link.
+- Store contact/action details only where the store and platform have explicitly enabled them.
+- Store open/closed or temporarily unavailable state and relevant delivery/serviceability information.
+- Other products from the same store, where useful.
+
+If multiple stores list the same catalogue product, the customer must see the correct seller, price, offer, stock and ETA for the selected listing. Never show one store's location/details under another store's listing. Tapping the store card can open a dedicated Store Profile page with its full public details and available products.
+
+## 9. Store profile location capture and verification
+
+The Store Panel profile must have a guided location setup so the owner can enter accurate A-to-Z business details.
+
+### Location capture options
+1. **Use current location:** only after the owner grants browser/device location permission. Capture latitude/longitude and reverse-geocode an address for the owner to review and correct.
+2. **Search on map:** allow the owner to search a shop name/address/place, select the correct Google Maps result where Maps Platform integration is configured, and confirm the pin.
+3. **Pin on map:** allow manual pin placement or pin adjustment when GPS/geocoding is unavailable or inaccurate.
+4. **Manual address:** allow the owner to enter and edit address fields without granting location permission.
+
+### Required store profile fields
+- Store/business display name and business type.
+- Owner/contact person name, phone and email.
+- Shop/door number, building/market/street and landmark.
+- Village/locality, gram panchayat where applicable, block/tehsil, district, state and PIN code.
+- Country, latitude, longitude and a public Google Maps directions/place URL when available.
+- Store logo, cover photo, description, opening hours, weekly off-days and temporary closure status.
+- Service zone(s), delivery coverage and operational details.
+- KYC/business documents and approval status in the private owner/admin area.
+
+### Location and privacy rules
+- Location permission is optional; refusal must not block manual address entry.
+- Ask for location permission only when the owner chooses the current-location option; do not silently track location.
+- Show a map preview and the resolved address and require owner confirmation before saving.
+- Store precise coordinates and the normalized address as structured fields; do not rely only on a free-text Google Maps URL.
+- Generate a directions link from verified coordinates/place ID. If a Google Maps API key or Places/Geocoding integration is not configured, provide manual address and pin entry rather than pretending an automatic Google lookup is working.
+- Public customer pages show the approved business location/address only. Keep owner personal details, KYC documents and private contact data hidden unless explicitly approved for public display.
+- Super Admin can review/correct/approve store location and service-zone eligibility.
+
+## 10. Additional acceptance checks for offers, location and marketing
+
+- Store can add multiple product images and a complete description; the customer detail page displays them correctly.
+- An active offer shows the correct offer price and calculated discount; an expired offer stops displaying automatically.
+- Customer product detail shows the exact listing store's name, address and map directions link beneath the description.
+- Location permission denied still allows manual address and map-pin entry.
+- Saved map pin, structured address and directions link point to the same confirmed store location.
+- Customer cannot see private KYC or owner-only profile fields.
+- Growth category placement and Premium home feature are visible only while the corresponding package/campaign is active and within configured slots.
+- Paid placement is marked as promoted/sponsored; expiry removes the promotion without deleting the store or its organic product listing.
+- Monthly social post and monthly performance report fulfillment can be tracked against the correct store and package period.
