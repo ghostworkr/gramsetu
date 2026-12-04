@@ -1,4 +1,4 @@
-# 🍏 NutriBasket Monorepo
+# GramSetu — Rural Commerce Platform
 
 [![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)](https://laravel.com)
 [![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev)
@@ -6,7 +6,7 @@
 [![MySQL](https://img.shields.io/badge/MySQL-00000F?style=for-the-badge&logo=mysql&logoColor=white)](https://mysql.com)
 [![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)](https://firebase.google.com)
 
-Welcome to the **NutriBasket** repository—a state-of-the-art B2B and B2C grocery & food delivery ecosystem. Built on a robust Laravel admin backend and powered by four specialized Flutter mobile applications, NutriBasket handles the complete delivery lifecycle: customer ordering, merchant management, order packaging/fulfillment, contract-based B2B pricing, and last-mile delivery.
+Welcome to **GramSetu**, a rural-first local commerce platform connecting customers with nearby stores, everyday essentials and scheduled deliveries. Built on a robust Laravel admin backend and powered by four specialized Flutter mobile applications, NutriBasket handles the complete delivery lifecycle: customer ordering, merchant management, order packaging/fulfillment, contract-based B2B pricing, and last-mile delivery.
 
 ---
 
@@ -45,7 +45,7 @@ graph TD
 
 ## 🗂️ Repository Structure
 
-This monorepo consolidates all components of the NutriBasket ecosystem:
+This monorepo contains the application, administration and fulfilment components used by GramSetu:
 
 ```bash
 NutriBasket(GitHub)
