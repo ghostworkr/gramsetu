@@ -6,7 +6,7 @@
 [![MySQL](https://img.shields.io/badge/MySQL-00000F?style=for-the-badge&logo=mysql&logoColor=white)](https://mysql.com)
 [![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)](https://firebase.google.com)
 
-Welcome to **GramSetu**, a rural-first local commerce platform connecting customers with nearby stores, everyday essentials and scheduled deliveries. Built on a robust Laravel admin backend and powered by four specialized Flutter mobile applications, NutriBasket handles the complete delivery lifecycle: customer ordering, merchant management, order packaging/fulfillment, contract-based B2B pricing, and last-mile delivery.
+Welcome to **GramSetu**, a rural-first local commerce platform connecting customers with nearby stores, everyday essentials and scheduled deliveries. Built on a robust Laravel admin backend and powered by four specialized Flutter mobile applications, GramSetu handles the complete delivery lifecycle: customer ordering, merchant management, order packaging/fulfillment, contract-based B2B pricing, and last-mile delivery.
 
 ---
 
@@ -48,12 +48,12 @@ graph TD
 This monorepo contains the application, administration and fulfilment components used by GramSetu:
 
 ```bash
-NutriBasket(GitHub)
-├── 🖥️ NutriBasket-AdminPanel/ # Laravel backend API, admin panels, and database migrations
-├── 📱 NutriBasket-UserApp/          # Flutter customer app for shopping and tracking
-├── 🏬 NutriBasket-Vendor/           # Flutter vendor app for merchants and store management
-├── 📦 NutriBasket-Packaging/        # Flutter app for packaging staff (B2B invoices, item availability)
-├── 🛵 NutriBasket-Delivery/         # Flutter app for delivery agents (route tracking, updates)
+GramSetu(GitHub)
+├── 🖥️ GramSetu-AdminPanel/ # Laravel backend API, admin panels, and database migrations
+├── 📱 GramSetu-UserApp/          # Flutter customer app for shopping and tracking
+├── 🏬 GramSetu-Vendor/           # Flutter vendor app for merchants and store management
+├── 📦 GramSetu-Packaging/        # Flutter app for packaging staff (B2B invoices, item availability)
+├── 🛵 GramSetu-Delivery/         # Flutter app for delivery agents (route tracking, updates)
 ├── 📊 Excel Script/                 # Python script & template files for mapping B2B contract pricing
 ├── 📑 New Contracts/                # Spreadsheet contracts (.xlsx) for B2B partners
 └── 💾 App Releases/                 # Compiled ready-to-install Android APK files (v1.0 & v2.0)
@@ -63,15 +63,15 @@ NutriBasket(GitHub)
 
 ## 🌟 Key Custom Features & Enhancements
 
-NutriBasket extends standard multi-vendor platforms with several high-performance enterprise features:
+GramSetu extends standard multi-vendor platforms with several high-performance enterprise features:
 
 ### 1. 📦 Dedicated Packager Role & Order Fulfillment Pipeline
-Unlike standard delivery platforms, NutriBasket introduces a **Packager** step in the chain. Orders are dispatched to a packager based on the `packager_id` field in the database.
+Unlike standard delivery platforms, GramSetu introduces a **Packager** step in the chain. Orders are dispatched to a packager based on the `packager_id` field in the database.
 * **Order Modifications**: Packagers can adjust quantities or mark items as **"NA" (Not Available)** if they are out of stock.
 * **Smart UI Warnings**: The User App dynamically displays alerts to customers if their order has been modified, identifying which items were changed and why.
 
 ### 2. 🧾 B2B Contract-Based Pricing & Invoice System
-NutriBasket serves enterprise (B2B) clients (such as *Ozora, CAARA, Box8, Yellow Straw*, and *RDB outlets*).
+GramSetu serves enterprise (B2B) clients (such as *Ozora, CAARA, Box8, Yellow Straw*, and *RDB outlets*).
 
 * **Local Sheet Automation**: A python script merges B2B client contracts with item price sheets.
 * **Database Template Mapping**: Admin uploads these customized pricing templates to match contract prices when B2B orders are placed.
@@ -90,50 +90,50 @@ An advanced Inventory Management System is built into the Laravel admin backend.
 
 ## 📱 Detailed Sub-Application Deep-Dive
 
-NutriBasket consists of 4 Flutter mobile applications, 1 Laravel backend service, and 1 automated pricing script. Each has a specific role, distinct modules, and key configurations:
+GramSetu consists of 4 Flutter mobile applications, 1 Laravel backend service, and 1 automated pricing script. Each has a specific role, distinct modules, and key configurations:
 
-### 1. 🛒 Customer / User App (`NutriBasket-UserApp`)
+### 1. 🛒 Customer / User App (`GramSetu-UserApp`)
 * **Role**: Primary storefront for B2C retail customers and B2B ordering points.
 * **Technology**: Flutter (Dart), GetX State Management, Flutter SDK `3.27.4`.
 * **Key Feature Modules**:
-  * [lib/features/store](file:///e:/2centscapital/NutriBasket%28GitHub%29/NutriBasket-UserApp/lib/features/store) & [lib/features/item](file:///e:/2centscapital/NutriBasket%28GitHub%29/NutriBasket-UserApp/lib/features/item): Dynamic category, subcategory, and brand search. Supports custom filters tailored to restaurant, pharmacy, grocery, and parcel modules.
-  * [lib/features/cart](file:///e:/2centscapital/NutriBasket%28GitHub%29/NutriBasket-UserApp/lib/features/cart) & [lib/features/checkout](file:///e:/2centscapital/NutriBasket%28GitHub%29/NutriBasket-UserApp/lib/features/checkout): In-app cart management, multi-gateway integration (Stripe, Razorpay, Paytm, etc.), wallet balances, and loyalty points conversion.
-  * [lib/features/order](file:///e:/2centscapital/NutriBasket%28GitHub%29/NutriBasket-UserApp/lib/features/order): Live order tracking and history. Integrates real-time alerts if the packager updates the items or marks them **"NA" (Not Available)**, displaying the modification reason and adjusted subtotal immediately.
-  * [lib/features/location](file:///e:/2centscapital/NutriBasket%28GitHub%29/NutriBasket-UserApp/lib/features/location): Geo-coordinate pinpointing using `geolocator` and `google_maps_flutter` for accurate home delivery.
+  * [lib/features/store](file:///e:/2centscapital/GramSetu%28GitHub%29/GramSetu-UserApp/lib/features/store) & [lib/features/item](file:///e:/2centscapital/GramSetu%28GitHub%29/GramSetu-UserApp/lib/features/item): Dynamic category, subcategory, and brand search. Supports custom filters tailored to restaurant, pharmacy, grocery, and parcel modules.
+  * [lib/features/cart](file:///e:/2centscapital/GramSetu%28GitHub%29/GramSetu-UserApp/lib/features/cart) & [lib/features/checkout](file:///e:/2centscapital/GramSetu%28GitHub%29/GramSetu-UserApp/lib/features/checkout): In-app cart management, multi-gateway integration (Stripe, Razorpay, Paytm, etc.), wallet balances, and loyalty points conversion.
+  * [lib/features/order](file:///e:/2centscapital/GramSetu%28GitHub%29/GramSetu-UserApp/lib/features/order): Live order tracking and history. Integrates real-time alerts if the packager updates the items or marks them **"NA" (Not Available)**, displaying the modification reason and adjusted subtotal immediately.
+  * [lib/features/location](file:///e:/2centscapital/GramSetu%28GitHub%29/GramSetu-UserApp/lib/features/location): Geo-coordinate pinpointing using `geolocator` and `google_maps_flutter` for accurate home delivery.
 
-### 2. 🏪 Vendor / Merchant App (`NutriBasket-Vendor`)
+### 2. 🏪 Vendor / Merchant App (`GramSetu-Vendor`)
 * **Role**: Store dashboard for merchants to manage food & grocery listings, inventory status, and offline store activities.
 * **Technology**: Flutter (Dart), GetX State Management, ESC/POS Bluetooth integration.
 * **Key Feature Modules**:
-  * [lib/features/pos](file:///e:/2centscapital/NutriBasket%28GitHub%29/NutriBasket-Vendor/lib/features/pos) (Point of Sale): Quick order builder interface for in-store walk-in customers, connecting directly to inventory stock.
-  * [lib/features/order](file:///e:/2centscapital/NutriBasket%28GitHub%29/NutriBasket-Vendor/lib/features/order) & [lib/features/deliveryman](file:///e:/2centscapital/NutriBasket%28GitHub%29/NutriBasket-Vendor/lib/features/deliveryman): Manage order acceptances, dispatch notifications, and assign store-managed delivery agents.
+  * [lib/features/pos](file:///e:/2centscapital/GramSetu%28GitHub%29/GramSetu-Vendor/lib/features/pos) (Point of Sale): Quick order builder interface for in-store walk-in customers, connecting directly to inventory stock.
+  * [lib/features/order](file:///e:/2centscapital/GramSetu%28GitHub%29/GramSetu-Vendor/lib/features/order) & [lib/features/deliveryman](file:///e:/2centscapital/GramSetu%28GitHub%29/GramSetu-Vendor/lib/features/deliveryman): Manage order acceptances, dispatch notifications, and assign store-managed delivery agents.
   * **Thermal Bluetooth Printing**: Prints order receipts instantly in-shop using `print_bluetooth_thermal` and `flutter_esc_pos_utils`.
-  * [lib/features/addon](file:///e:/2centscapital/NutriBasket%28GitHub%29/NutriBasket-Vendor/lib/features/addon) & [lib/features/campaign](file:///e:/2centscapital/NutriBasket%28GitHub%29/NutriBasket-Vendor/lib/features/campaign): Setup add-on items, configure product discounts, and participate in global store campaigns.
+  * [lib/features/addon](file:///e:/2centscapital/GramSetu%28GitHub%29/GramSetu-Vendor/lib/features/addon) & [lib/features/campaign](file:///e:/2centscapital/GramSetu%28GitHub%29/GramSetu-Vendor/lib/features/campaign): Setup add-on items, configure product discounts, and participate in global store campaigns.
 
-### 3. 📦 Packaging Staff App (`NutriBasket-Packaging`)
+### 3. 📦 Packaging Staff App (`GramSetu-Packaging`)
 * **Role**: Operational companion for packaging personnel at hubs to fulfill orders and prepare them before pickup.
 * **Technology**: Flutter (Dart), GetX, PDF generation & storage integrations.
 * **Key Feature Modules**:
-  * [lib/features/order](file:///e:/2centscapital/NutriBasket%28GitHub%29/NutriBasket-Packaging/lib/features/order) (Availability Updates): Packagers can check off items on the packaging queue, edit order quantities, or mark items as "NA" if unavailable.
+  * [lib/features/order](file:///e:/2centscapital/GramSetu%28GitHub%29/GramSetu-Packaging/lib/features/order) (Availability Updates): Packagers can check off items on the packaging queue, edit order quantities, or mark items as "NA" if unavailable.
   * **B2B PDF Invoice Generator**: Dedicated billing widget that queries `/api/v1/orders/{orderId}/invoice` to generate, view, and download PDF invoices named `Order_[ID]_Invoice.pdf` to local storage (`path_provider`).
-  * [lib/features/auth](file:///e:/2centscapital/NutriBasket%28GitHub%29/NutriBasket-Packaging/lib/features/auth): Custom login and profile matching via Packager APIs.
-  * [lib/features/dashboard](file:///e:/2centscapital/NutriBasket%28GitHub%29/NutriBasket-Packaging/lib/features/dashboard): Displays queues categorized by *Assigned*, *In Packaging*, and *Picked Up* status.
+  * [lib/features/auth](file:///e:/2centscapital/GramSetu%28GitHub%29/GramSetu-Packaging/lib/features/auth): Custom login and profile matching via Packager APIs.
+  * [lib/features/dashboard](file:///e:/2centscapital/GramSetu%28GitHub%29/GramSetu-Packaging/lib/features/dashboard): Displays queues categorized by *Assigned*, *In Packaging*, and *Picked Up* status.
 
-### 4. 🛵 Delivery Rider App (`NutriBasket-Delivery`)
+### 4. 🛵 Delivery Rider App (`GramSetu-Delivery`)
 * **Role**: Companion application for delivery personnel to receive, navigate, and update orders on-the-go.
 * **Technology**: Flutter (Dart), GetX, Google Maps API.
 * **Key Feature Modules**:
-  * [lib/features/order](file:///e:/2centscapital/NutriBasket%28GitHub%29/NutriBasket-Delivery/lib/features/order) (Acceptance & Handover): Real-time push notification system (`firebase_messaging`) for new order requests, showing routes and address nodes.
-  * [lib/features/chat](file:///e:/2centscapital/NutriBasket%28GitHub%29/NutriBasket-Delivery/lib/features/chat): In-app chat connecting delivery riders directly with both the store and the customer.
-  * [lib/features/cash_in_hand](file:///e:/2centscapital/NutriBasket%28GitHub%29/NutriBasket-Delivery/lib/features/cash_in_hand) & [lib/features/disbursement](file:///e:/2centscapital/NutriBasket%28GitHub%29/NutriBasket-Delivery/lib/features/disbursement): Log delivery agent cash-on-delivery collections, overall driver wallet earnings, and request payouts.
+  * [lib/features/order](file:///e:/2centscapital/GramSetu%28GitHub%29/GramSetu-Delivery/lib/features/order) (Acceptance & Handover): Real-time push notification system (`firebase_messaging`) for new order requests, showing routes and address nodes.
+  * [lib/features/chat](file:///e:/2centscapital/GramSetu%28GitHub%29/GramSetu-Delivery/lib/features/chat): In-app chat connecting delivery riders directly with both the store and the customer.
+  * [lib/features/cash_in_hand](file:///e:/2centscapital/GramSetu%28GitHub%29/GramSetu-Delivery/lib/features/cash_in_hand) & [lib/features/disbursement](file:///e:/2centscapital/GramSetu%28GitHub%29/GramSetu-Delivery/lib/features/disbursement): Log delivery agent cash-on-delivery collections, overall driver wallet earnings, and request payouts.
 
-### 🖥️ Admin & Backend Service (`NutriBasket-AdminBackend`)
+### 🖥️ Admin & Backend Service (`GramSetu-AdminBackend`)
 * **Role**: The centralized server engine, administrative control panel, and database API.
 * **Technology**: Laravel 10/11, PHP 8.x, MySQL, Firebase Messaging.
 * **Key Core Modules**:
-  * [app/Http/Controllers/Admin/B2BClientController.php](file:///e:/2centscapital/NutriBasket%28GitHub%29/NutriBasket-AdminBackend-dev/app/Http/Controllers/Admin/B2BClientController.php): Manages B2B enterprise client templates, addresses, and maps default packager and delivery ids.
-  * [app/Http/Controllers/Admin/InventoryController.php](file:///e:/2centscapital/NutriBasket%28GitHub%29/NutriBasket-AdminBackend-dev/app/Http/Controllers/Admin/InventoryController.php): Displays real-time deficit dashboards (Current Stock vs Total Ordered = Extra Needed) with bulk updates and automatic vendor tracking.
-  * [app/Http/Controllers/Api/V1/PackagerController.php](file:///e:/2centscapital/NutriBasket%28GitHub%29/NutriBasket-AdminBackend-dev/app/Http/Controllers/Api/V1/PackagerController.php): Dedicated endpoints for Packager logins, order list fetching, item NA marking, and status updates.
+  * [app/Http/Controllers/Admin/B2BClientController.php](file:///e:/2centscapital/GramSetu%28GitHub%29/GramSetu-AdminBackend-dev/app/Http/Controllers/Admin/B2BClientController.php): Manages B2B enterprise client templates, addresses, and maps default packager and delivery ids.
+  * [app/Http/Controllers/Admin/InventoryController.php](file:///e:/2centscapital/GramSetu%28GitHub%29/GramSetu-AdminBackend-dev/app/Http/Controllers/Admin/InventoryController.php): Displays real-time deficit dashboards (Current Stock vs Total Ordered = Extra Needed) with bulk updates and automatic vendor tracking.
+  * [app/Http/Controllers/Api/V1/PackagerController.php](file:///e:/2centscapital/GramSetu%28GitHub%29/GramSetu-AdminBackend-dev/app/Http/Controllers/Api/V1/PackagerController.php): Dedicated endpoints for Packager logins, order list fetching, item NA marking, and status updates.
 
 ### 📊 Python Pricing Script (`Excel Script`)
 * **Role**: Offline B2B contract generator.
@@ -144,7 +144,7 @@ NutriBasket consists of 4 Flutter mobile applications, 1 Laravel backend service
 
 ## 💾 App Releases
 
-Compiled APKs for testing are available directly in the [App Releases/](file:///e:/2centscapital/NutriBasket%28GitHub%29/App%20Releases) directory:
+Compiled APKs for testing are available directly in the [App Releases/](file:///e:/2centscapital/GramSetu%28GitHub%29/App%20Releases) directory:
 * **v1.0 Releases**: Includes User App, Packaging App, and Delivery App.
 * **v2.0 Releases**: Updated version of the User App (`nb-user-updated.apk`).
 
@@ -153,7 +153,7 @@ Compiled APKs for testing are available directly in the [App Releases/](file:///
 ## 🚀 Getting Started
 
 ### 1. Backend Setup
-1. Navigate to [NutriBasket-AdminBackend-dev](file:///e:/2centscapital/NutriBasket%28GitHub%29/NutriBasket-AdminBackend-dev)
+1. Navigate to [GramSetu-AdminBackend-dev](file:///e:/2centscapital/GramSetu%28GitHub%29/GramSetu-AdminBackend-dev)
 2. Install PHP dependencies:
    ```bash
    composer install
@@ -172,7 +172,7 @@ Compiled APKs for testing are available directly in the [App Releases/](file:///
    ```
 
 ### 2. Flutter Apps Setup
-1. Navigate to any of the app folders (e.g., [NutriBasket-UserApp](file:///e:/2centscapital/NutriBasket%28GitHub%29/NutriBasket-UserApp)).
+1. Navigate to any of the app folders (e.g., [GramSetu-UserApp](file:///e:/2centscapital/GramSetu%28GitHub%29/GramSetu-UserApp)).
 2. Ensure you have Flutter SDK `3.27.4` installed.
 3. Fetch dependencies:
    ```bash
@@ -184,7 +184,7 @@ Compiled APKs for testing are available directly in the [App Releases/](file:///
    ```
 
 ### 3. Excel Python Script Setup
-1. Navigate to [Excel Script](file:///e:/2centscapital/NutriBasket%28GitHub%29/Excel%20Script).
+1. Navigate to [Excel Script](file:///e:/2centscapital/GramSetu%28GitHub%29/Excel%20Script).
 2. Install dependencies:
    ```bash
    pip install pandas openpyxl
