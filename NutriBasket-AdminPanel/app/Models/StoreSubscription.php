@@ -29,6 +29,7 @@ class StoreSubscription extends Model
         'store_id'=>'integer',
         'max_order'=>'string',
         'max_product'=>'string',
+        'marketing_entitlements'=>'array',
     ];
 
     public function package()
